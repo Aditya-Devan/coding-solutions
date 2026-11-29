@@ -11,7 +11,7 @@ class Solution {
             cheapestPrice = Math.min(cheapestPrice, p);
         }
 
-        int[] factorSum = new int[n + 1]; // f -> f, 2f, 3f....
+        int[] factorSum = new int[n + 1]; // f -> f, 2f, 3                   f....
         for (int f = 1; f <= n; f++) {
             for (int k = f; k <= n; k += f) {
                 factorSum[f] += freq[k];
