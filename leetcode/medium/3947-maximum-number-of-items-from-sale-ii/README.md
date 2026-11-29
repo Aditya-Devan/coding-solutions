@@ -62,9 +62,9 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 61 ms (beats 34.69%)  
-**Memory:** 277.4 MB (beats 6.12%)  
-**Submitted:** 2026-11-28T16:14:53.018Z  
+**Runtime:** 60 ms (beats 39.39%)  
+**Memory:** 277 MB (beats 6.06%)  
+**Submitted:** 2026-11-29T07:47:42.485Z  
 
 ```java
 class Solution {
@@ -80,7 +80,7 @@ class Solution {
             cheapestPrice = Math.min(cheapestPrice, p);
         }
 
-        int[] factorSum = new int[n + 1]; // f -> f, 2f, 3f....
+        int[] factorSum = new int[n + 1]; // f -> f, 2f, 3                   f....
         for (int f = 1; f <= n; f++) {
             for (int k = f; k <= n; k += f) {
                 factorSum[f] += freq[k];
