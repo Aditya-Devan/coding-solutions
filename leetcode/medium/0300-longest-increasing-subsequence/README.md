@@ -49,28 +49,34 @@ Output: 1
 ## Solution
 
 **Language:** Java  
-**Runtime:** 43 ms (beats 47.17%)  
-**Memory:** 45.5 MB (beats 73.38%)  
-**Submitted:** 2026-12-07T05:21:29.796Z  
+**Runtime:** 2 ms (beats 99.94%)  
+**Memory:** 45.2 MB (beats 97.42%)  
+**Submitted:** 2026-12-07T05:59:56.244Z  
 
 ```java
 class Solution {
-    public int lengthOfLIS(int[] nums) {
-        int n=nums.length;
-        int res[]=new int[n];
-        int ans=1;
-        for(int i=0;i<n;i++){
-            res[i]=1;
-            for(int j=0;j<i;j++){
-                if(nums[j]<nums[i]){
-                    res[i]=Math.max(res[i],res[j]+1);
-                    ans=Math.max(ans,res[i]);
+    
+    public static int lengthOfLIS(int[] nums) {
+        int[] tails = new int[nums.length];
+        int size = 0;
+        for (int num : nums) {
+            int left = 0;
+            int right = size;
+            while (left < right) {
+                int mid = (left + right) >> 1;
+                if (tails[mid] < num) {
+                    left = mid + 1;
+                } else {
+                    right = mid;
                 }
+            }
+            tails[left] = num;
+            if (left == size) {
+                size++;
             }
         }
 
-        return ans;
-
+        return size;
     }
 }
 ```
