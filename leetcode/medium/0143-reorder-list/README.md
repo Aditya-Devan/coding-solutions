@@ -48,9 +48,9 @@ Output: [1,5,2,4,3]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.89%)  
-**Memory:** 49.2 MB (beats 54.36%)  
-**Submitted:** 2026-08-18T14:55:11.297Z  
+**Runtime:** 2 ms (beats 93.79%)  
+**Memory:** 48.5 MB (beats 92.05%)  
+**Submitted:** 2026-12-09T13:27:53.465Z  
 
 ```java
 // Step 1: Find the middle of the linked list using fast & slow pointers
