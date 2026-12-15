@@ -1,44 +1,53 @@
+/*
+// Definition for a Node.
+class Node {
+    int val;
+    Node next;
+    Node random;
+
+    public Node(int val) {
+        this.val = val;
+        this.next = null;
+        this.random = null;
+    }
+}
+*/
+
 class Solution {
-     // -------- STEP 1: Interleave copied nodes --------
-     // -------- STEP 2: Assign random pointers --------
-     // -------- STEP 3: Separate the lists --------
-             // restore original list
     public Node copyRandomList(Node head) {
         if (head == null) return null;
 
+        Map<Node, Integer> oldToIndex = new HashMap<>();
+        Map<Integer, Node> indexToNew = new HashMap<>();
+
+        // Pass 1: Clone nodes and store index mappings in both maps
         Node curr = head;
-
-        // -------- STEP 1: Interleave copied nodes --------
+        int index = 0;
         while (curr != null) {
-            Node copy = new Node(curr.val);
-            copy.next = curr.next;
-            curr.next = copy;
-            curr = copy.next;
-        }
-
-        // -------- STEP 2: Assign random pointers --------
-        curr = head;
-        while (curr != null) {
-            if (curr.random != null) {
-                curr.next.random = curr.random.next;
-            }
-            curr = curr.next.next;
-        }
-
-        // -------- STEP 3: Separate the lists --------
-        curr = head;
-        Node dummy = new Node(0);
-        Node copyCurr = dummy;
-
-        while (curr != null) {
-            Node copy = curr.next;
-            copyCurr.next = copy;
-            copyCurr = copy;
-
-            curr.next = copy.next; // restore original list
+            oldToIndex.put(curr, index);
+            indexToNew.put(index, new Node(curr.val));
             curr = curr.next;
+            index++;
         }
 
-        return dummy.next;
+        // Pass 2: Connect next and random pointers using the maps
+        curr = head;
+        index = 0;
+        while (curr != null) {
+            Node copyNode = indexToNew.get(index);
+
+            if (curr.next != null) {
+                copyNode.next = indexToNew.get(index + 1);
+            }
+            if (curr.random != null) {
+                int randomIndex = oldToIndex.get(curr.random);
+                copyNode.random = indexToNew.get(randomIndex);
+            }
+
+            curr = curr.next;
+            index++;
+        }
+
+        return indexToNew.get(0);
     }
 }
