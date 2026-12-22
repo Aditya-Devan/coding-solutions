@@ -49,9 +49,9 @@ Output: [0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 95.57%)  
-**Memory:** 46 MB (beats 42.66%)  
-**Submitted:** 2026-12-22T13:53:20.284Z  
+**Runtime:** 4 ms (beats 48.23%)  
+**Memory:** 46.2 MB (beats 26.10%)  
+**Submitted:** 2026-12-22T14:11:08.053Z  
 
 ```java
 /**
@@ -66,42 +66,37 @@ Output: [0]
  */
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        ListNode r1 = reverse(l1);
-        ListNode r2 = reverse(l2);
+        Deque<Integer> s1 = new ArrayDeque<>();
+        Deque<Integer> s2 = new ArrayDeque<>();
 
-        ListNode dummy = new ListNode(0);
-        ListNode curr = dummy;
+        while (l1 != null) {
+            s1.push(l1.val);
+            l1 = l1.next;
+        }
+        while (l2 != null) {
+            s2.push(l2.val);
+            l2 = l2.next;
+        }
+
+        ListNode head = null;
         int carry = 0;
 
-        while (r1 != null || r2 != null || carry != 0) {
+        while (!s1.isEmpty() || !s2.isEmpty() || carry != 0) {
             int sum = carry;
-            if (r1 != null) {
-                sum += r1.val;
-                r1 = r1.next;
+            if (!s1.isEmpty()) {
+                sum += s1.pop();
             }
-            if (r2 != null) {
-                sum += r2.val;
-                r2 = r2.next;
+            if (!s2.isEmpty()) {
+                sum += s2.pop();
             }
 
-            curr.next = new ListNode(sum % 10);
-            curr = curr.next;
+            ListNode node = new ListNode(sum % 10);
+            node.next = head;
+            head = node;
             carry = sum / 10;
         }
 
-        return reverse(dummy.next);
-    }
-
-    private ListNode reverse(ListNode head) {
-        ListNode prev = null;
-        ListNode curr = head;
-        while (curr != null) {
-            ListNode next = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = next;
-        }
-        return prev;
+        return head;
     }
 }
 ```
